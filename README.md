@@ -33,7 +33,7 @@ internal/trace/             # trace id 注入/生成
 mock 模式用于离线联调：LLM 会按固定策略模拟 3 轮 tool_calls + 1 轮最终 stop；RAG 直接返回一条 mock 结果，确保链路可跑通。
 
 ```bash
-cd /Users/wanghuayang/code/bcb/code/qcds/mechanic_agent
+cd mechanic_agent
 
 export DOUBAO_API_KEY=mock
 export DOUBAO_BASE_URL=mock
@@ -48,7 +48,7 @@ go run ./cmd/server
 ### 2) 本地启动（真实豆包 + 真实 RAG）
 
 ```bash
-cd /Users/wanghuayang/code/bcb/code/qcds/mechanic_agent
+cd mechanic_agent
 
 export DOUBAO_API_KEY="***"
 export DOUBAO_BASE_URL="https://ark.cn-beijing.volces.com"
@@ -60,7 +60,7 @@ go run ./cmd/server
 
 ## 配置（环境变量）
 
-配置加载实现见：[config.go](file:///Users/wanghuayang/code/bcb/code/qcds/mechanic_agent/internal/config/config.go)
+配置加载实现见：[config.go](internal/config/config.go)
 
 ### 必填
 
@@ -79,7 +79,7 @@ go run ./cmd/server
 
 ## HTTP API
 
-路由定义见：[server.go](file:///Users/wanghuayang/code/bcb/code/qcds/mechanic_agent/internal/api/server.go)
+路由定义见：[server.go](internal/api/server.go)
 
 ### GET /healthz
 
@@ -90,6 +90,7 @@ curl -s http://127.0.0.1:8080/healthz
 ### POST /v1/agent/diagnose
 
 请求结构见：[types.go](file:///Users/wanghuayang/code/bcb/code/qcds/mechanic_agent/internal/api/types.go)
+请求结构见：[types.go](internal/api/types.go)
 
 ```bash
 curl -s http://127.0.0.1:8080/v1/agent/diagnose \
@@ -121,7 +122,7 @@ curl -s http://127.0.0.1:8080/v1/agent/diagnose \
 
 ## 内置工具（9 个）
 
-工具注册见：[catalog.go](file:///Users/wanghuayang/code/bcb/code/qcds/mechanic_agent/internal/tools/builtin/catalog.go)
+工具注册见：[catalog.go](internal/tools/builtin/catalog.go)
 
 1. `vin_decode_search`：VIN 码解析
 2. `fault_code_search`：故障码检索
@@ -143,16 +144,15 @@ curl -s http://127.0.0.1:8080/v1/agent/diagnose \
 
 对应实现位置：
 
-- Handler：[handler.go](file:///Users/wanghuayang/code/bcb/code/qcds/mechanic_agent/internal/api/handler.go)
-- Agent：[agent.go](file:///Users/wanghuayang/code/bcb/code/qcds/mechanic_agent/internal/agent/agent.go)
-- Mock LLM：[client.go](file:///Users/wanghuayang/code/bcb/code/qcds/mechanic_agent/internal/llm/doubao/client.go)
-- Mock RAG：[client.go](file:///Users/wanghuayang/code/bcb/code/qcds/mechanic_agent/internal/rag/client.go)
+- Handler：[handler.go](internal/api/handler.go)
+- Agent：[agent.go](internal/agent/agent.go)
+- Mock LLM：[client.go](internal/llm/doubao/client.go)
+- Mock RAG：[client.go](internal/rag/client.go)
 
 ## 开发与测试
 
 ```bash
-cd /Users/wanghuayang/code/bcb/code/qcds/mechanic_agent
+cd mechanic_agent
 go test ./...
 go vet ./...
 ```
-
